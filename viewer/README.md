@@ -71,4 +71,6 @@ node tests/kinematics_parity.mjs   # after: ../.venv/bin/python tests/kinematics
 the pinned Python MuJoCo 3.5.0 on four rows of a recorded trace. The largest
 difference over 18 geoms and four ticks is 8.9e-16 m. `tests/rng_*` is the numpy
 1.26.4 random stream port (bit-identical on six seeds), groundwork for running
-the learned controller live; nothing in this viewer calls it.
+the learned controller live; nothing in this viewer calls it. The port is a
+derivative of numpy (BSD-3-Clause); the two source files it was checked against
+are kept in `tools/numpy-1.26.4/` beside numpy's licence.
