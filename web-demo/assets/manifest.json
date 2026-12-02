@@ -1,0 +1,142 @@
+{
+  "mujoco": {
+    "package": "@mujoco/mujoco",
+    "version": "4.0.1",
+    "glueBytes": 294550,
+    "rawBytes": 11201302,
+    "gzipBytes": 2790756,
+    "sha256": "904645316cfe464162473b063550e9c0f5c15e06fba77a7b9dd6fdd1c47b3f7c"
+  },
+  "model": {
+    "file": "convoy.xml",
+    "bytes": 10127,
+    "sha256": "e0026c2f2646086a9a7b55804d1b326d8e7fa71d245b9c1ba24bb4705ffc1156"
+  },
+  "routes": {
+    "file": "routes-python.json",
+    "bytes": 374032,
+    "sha256": "d5dce62c4d4268ca5a1aac87ea9c2e2f05a09a9730100cf7abaf6721a3aeeeea"
+  },
+  "traces": [
+    {
+      "file": "learned-forward-crest-s111.json.gz",
+      "bytes": 264567,
+      "sha256": "b35fdcb02b0ce5198d2bd1aa78bc134fb9a5ecf100739a47b8992e30778dd199"
+    },
+    {
+      "file": "learned-forward-crest-s71.json.gz",
+      "bytes": 265171,
+      "sha256": "ccca716e295b93f8e21c5b5d50f3151d48a6cdd916a466af4c9635848965505a"
+    },
+    {
+      "file": "learned-forward-crest-s91.json.gz",
+      "bytes": 264771,
+      "sha256": "b2e468e4584eda6f5c9e23bfd71d92ab3541d802b09d06afa5efe29320650abb"
+    },
+    {
+      "file": "learned-forward-figure-eight-s111.json.gz",
+      "bytes": 1207444,
+      "sha256": "e4680a007c605b3ddff71fbb2f2ef6bb99c41684e9ef21a27e520ed4b3e356f8"
+    },
+    {
+      "file": "learned-forward-figure-eight-s71.json.gz",
+      "bytes": 1207914,
+      "sha256": "f41fb9ccfb4efed86d3fe84a2eb3c4e3f35f55164c2455a326095a2ae6c98ac7"
+    },
+    {
+      "file": "learned-forward-figure-eight-s91.json.gz",
+      "bytes": 1210050,
+      "sha256": "74414658a6ce4a8c15a91afea3054383fd8e7bc94701ad8736d1325868ddf91a"
+    },
+    {
+      "file": "learned-reverse-crest-s111.json.gz",
+      "bytes": 265482,
+      "sha256": "3bcbf9fc4fd19b8be209a08ad34a67fdbac93c7436f12753f03c525e002a8221"
+    },
+    {
+      "file": "learned-reverse-crest-s71.json.gz",
+      "bytes": 266283,
+      "sha256": "f5323d4d660a967bfb3039f3391cddf8fd916905c777aee9e368b0b7e68ad76d"
+    },
+    {
+      "file": "learned-reverse-crest-s91.json.gz",
+      "bytes": 265306,
+      "sha256": "c0185f390c5db36fc862f0f8b7c7456470db5f2ebabeb33e79cf58fccee11332"
+    },
+    {
+      "file": "learned-reverse-figure-eight-s111.json.gz",
+      "bytes": 434167,
+      "sha256": "fad4855bfc7140291c3e090b5c04fda2f39d15edf0dd657c96943a7c52b99858"
+    },
+    {
+      "file": "learned-reverse-figure-eight-s71.json.gz",
+      "bytes": 1221188,
+      "sha256": "67b5397674665472f9a368039c757b41223e5fb37311c0dbc25cdb03ccfe2ee0"
+    },
+    {
+      "file": "learned-reverse-figure-eight-s91.json.gz",
+      "bytes": 1221061,
+      "sha256": "22e9cc44b35cf16158bf57a4eed60beef79863c452ad360936bc491a21e4c1c4"
+    },
+    {
+      "file": "mpc-forward-crest-s111.json.gz",
+      "bytes": 267694,
+      "sha256": "8a792c61f8cd652a5a91c22020046a92b3b71399aaa1d2db0ee1744f4047a693"
+    },
+    {
+      "file": "mpc-forward-crest-s71.json.gz",
+      "bytes": 269645,
+      "sha256": "b226b5efd3fd95d065ada23de78f364ea30e8e196be2d3a2d8361a31e661713a"
+    },
+    {
+      "file": "mpc-forward-crest-s91.json.gz",
+      "bytes": 268717,
+      "sha256": "4c94c4fcce17cadf8bf2d362340809cff8d07907f9a90d9b3853040895d1194f"
+    },
+    {
+      "file": "mpc-forward-figure-eight-s111.json.gz",
+      "bytes": 1130514,
+      "sha256": "0eb65d7945e8a037f002628f3791145056d6cd33245149087e16b5e33ccaa78b"
+    },
+    {
+      "file": "mpc-forward-figure-eight-s71.json.gz",
+      "bytes": 1129922,
+      "sha256": "f101e488d114c3474f5e81888a7d41c5271275468262e798307caf1ba0000b11"
+    },
+    {
+      "file": "mpc-forward-figure-eight-s91.json.gz",
+      "bytes": 1130777,
+      "sha256": "8c541bc648c03cc03f61ce450774e97084514245460f739ff811f559bbb776e0"
+    },
+    {
+      "file": "mpc-reverse-crest-s111.json.gz",
+      "bytes": 151789,
+      "sha256": "b2e5741beea0fa2a6f7e6a37e18c16d1e95b95d2c1c78705019dd325dcc01703"
+    },
+    {
+      "file": "mpc-reverse-crest-s71.json.gz",
+      "bytes": 141251,
+      "sha256": "bab18b511fb8a57da3fd6e326572ccf3640eb37c292eeada66d8c222d00995c1"
+    },
+    {
+      "file": "mpc-reverse-crest-s91.json.gz",
+      "bytes": 136578,
+      "sha256": "842e4b1a1a7cf7acb9b33397c910c657eff9e8ead402d61fdf3421583ab6ec3f"
+    },
+    {
+      "file": "mpc-reverse-figure-eight-s111.json.gz",
+      "bytes": 152135,
+      "sha256": "b2b7ea9db23bdc36f1be6143893def374bea9b3d4322c196eb38fd0bbfa90274"
+    },
+    {
+      "file": "mpc-reverse-figure-eight-s71.json.gz",
+      "bytes": 130676,
+      "sha256": "e600631d5efee2227a7870208fff661f847d85db7308c5ebba14bcc162713bee"
+    },
+    {
+      "file": "mpc-reverse-figure-eight-s91.json.gz",
+      "bytes": 129019,
+      "sha256": "a1534d945f9cab7b90f59e6cd2982e2d3490901fba5b368074c740ef139a54a5"
+    }
+  ]
+}

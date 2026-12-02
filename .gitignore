@@ -3,3 +3,9 @@ __pycache__/
 *.py[cod]
 runs/
 .DS_Store
+
+# The browser viewer's generated assets and installed packages; the build is
+# committed as web-demo/ (see REPORT.md).
+viewer/node_modules/
+viewer/public/assets/
+viewer/tests/out/rng.mjs

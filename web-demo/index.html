@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F8F9FB" />
+    <link rel="icon" href="data:," />
+    <title>Rover convoy: learned control and D-MPC, recorded runs</title>
+    <script type="module" crossorigin src="./assets/index-B2xyDBow.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CkJgtgvE.css">
+  </head>
+  <body>
+    <main id="app" aria-label="Rover convoy recorded runs">
+      <header class="top">
+        <div class="brand">
+          <span class="brand-name">Rover convoy</span>
+          <span class="brand-sub">Two rovers carrying a shared load · recorded runs</span>
+        </div>
+        <div class="top-right">
+          <div class="fields">
+            <label class="field"><span>Course</span>
+              <select id="course" aria-label="Course">
+                <option value="crest">Crest</option>
+                <option value="figure-eight">Figure-eight</option>
+              </select>
+            </label>
+            <label class="field"><span>Direction</span>
+              <select id="direction" aria-label="Direction">
+                <option value="forward">Forward</option>
+                <option value="reverse">Reverse</option>
+              </select>
+            </label>
+            <label class="field"><span>Seed</span>
+              <select id="seed" aria-label="Seed">
+                <option value="71">71</option>
+                <option value="91">91</option>
+                <option value="111">111</option>
+              </select>
+            </label>
+            <label class="field"><span>Camera</span>
+              <select id="camera" aria-label="Camera">
+                <option value="chase">Chase</option>
+                <option value="course">Course</option>
+              </select>
+            </label>
+          </div>
+          <div class="transport">
+            <div class="rates" role="group" aria-label="Playback speed">
+              <button type="button" class="rate" data-rate="1" aria-pressed="false">1×</button>
+              <button type="button" class="rate" data-rate="2" aria-pressed="true">2×</button>
+              <button type="button" class="rate" data-rate="4" aria-pressed="false">4×</button>
+            </div>
+            <button id="btn-play" class="play" type="button" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="runs">
+        <figure class="run">
+          <div id="stage-learned" class="stage"></div>
+          <figcaption class="run-head"><b>Learned controller</b><span>pose-only PPO policy</span></figcaption>
+          <dl class="readouts">
+            <div><dt>Slider</dt><dd id="slider-learned">0.0 cm</dd></div>
+            <div><dt>Path</dt><dd id="lateral-learned">0.0 cm</dd></div>
+            <div><dt>Progress</dt><dd id="progress-learned">0.0 m</dd></div>
+          </dl>
+          <p id="status-learned" class="status">waiting</p>
+        </figure>
+        <figure class="run">
+          <div id="stage-mpc" class="stage"></div>
+          <figcaption class="run-head"><b>D-MPC</b><span>the paper's distributed MPC</span></figcaption>
+          <dl class="readouts">
+            <div><dt>Slider</dt><dd id="slider-mpc">0.0 cm</dd></div>
+            <div><dt>Path</dt><dd id="lateral-mpc">0.0 cm</dd></div>
+            <div><dt>Progress</dt><dd id="progress-mpc">0.0 m</dd></div>
+          </dl>
+          <p id="status-mpc" class="status">waiting</p>
+        </figure>
+      </section>
+
+      <footer class="bottom">
+        <div class="chart-wrap">
+          <svg id="chart" role="img" aria-label="Cargo slider offset against time for both runs"></svg>
+          <div class="legend">
+            <span class="key is-learned">Learned</span>
+            <span class="key is-mpc">D-MPC</span>
+          </div>
+        </div>
+        <div class="scrub-row">
+          <span id="clock" class="mono">0.0 s</span>
+          <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the recorded runs" />
+          <span id="duration" class="mono"></span>
+        </div>
+        <p class="hint">Both convoys play the same course and seed. A run that stopped keeps its last pose; the slider is the load's travel along its rail.</p>
+      </footer>
+
+      <div id="loading" class="loading" role="status">Loading the model and the recorded runs</div>
+    </main>
+  </body>
+</html>

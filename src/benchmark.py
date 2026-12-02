@@ -9,6 +9,7 @@ from config import (
 )
 from environment import CargoConvoy, SLIDER_TARGET
 from routes import angle_wrap, follower_references, projected_distance, route_poses
+import traces
 
 from vtr3_mpc import MotionMPC, STAGES, STEP
 
@@ -29,6 +30,7 @@ class DistributedMPC:
         self.follow = MotionMPC(solvers[1], speed_limit, follower=True, reverse=reverse, control_dt=control_dt, span=span)
         self.failures = 0
         self.leader_index = None
+        self.last_ok = (True, True)
 
     def __call__(self, env, cruise):
         estimated = env.estimated_states.copy()
@@ -56,6 +58,7 @@ class DistributedMPC:
         refs_follow = follower_references(env.route, predicted[:, :2], lead_distance_hint=lead_hint)
         follow_cmd, _, follow_ok = self.follow.solve(initial[1], previous[1], refs_follow, predicted)
         self.failures += int(not lead_ok) + int(not follow_ok)
+        self.last_ok = (bool(lead_ok), bool(follow_ok))
 
         actions = np.r_[lead_cmd, follow_cmd]
         actions[::2] = actions[::2] / self.speed_limit - CONDITIONED_CRUISE
@@ -63,7 +66,8 @@ class DistributedMPC:
         return actions
 
 
-def run_episode(scenario, seed, policy, solvers, *, mpc_cruise=None, environment=None):
+def run_episode(scenario, seed, policy, solvers, *, mpc_cruise=None, environment=None, trace=None):
+    """Run one episode. With `trace` (a list) every control tick is appended to it (see traces.py)."""
     cruise = scenario.speed if mpc_cruise is None else mpc_cruise
     if not 0 < cruise <= scenario.speed:
         raise ValueError("MPC cruise must be positive and below or equal to the speed ceiling.")
@@ -75,6 +79,8 @@ def run_episode(scenario, seed, policy, solvers, *, mpc_cruise=None, environment
                           control_dt=control_dt, span=env.unwrapped.span)
            if policy is None else None)
     slide, cross, elapsed = [], [], []
+    if trace is not None:
+        trace.append(traces.tick(env.unwrapped, None, mpc, env.unwrapped.metrics, 0.0))
     try:
         while True:
             start = perf_counter_ns()
@@ -83,6 +89,8 @@ def run_episode(scenario, seed, policy, solvers, *, mpc_cruise=None, environment
             observation, _, ended, timed_out, info = env.step(action)
             slide.append(info['slider'])
             cross.append(info['lateral'])
+            if trace is not None:
+                trace.append(traces.tick(env.unwrapped, action, mpc, info, elapsed[-1]))
             if ended or timed_out:
                 break
     finally:

@@ -1,0 +1,8 @@
+numpy 1.26.4 reference vs TypeScript port
+seed 1071: pool exact, state exact, uniforms 1000/1000 bit-identical, normals 12000/12000 bit-identical
+seed 1091: pool exact, state exact, uniforms 1000/1000 bit-identical, normals 12000/12000 bit-identical
+seed 1111: pool exact, state exact, uniforms 1000/1000 bit-identical, normals 12000/12000 bit-identical
+seed 5: pool exact, state exact, uniforms 1000/1000 bit-identical, normals 12000/12000 bit-identical
+seed 0: pool exact, state exact, uniforms 1000/1000 bit-identical, normals 12000/12000 bit-identical
+seed 4294967296: pool exact, state exact, uniforms 1000/1000 bit-identical, normals 12000/12000 bit-identical
+PASS: every value bit-identical to numpy 1.26.4

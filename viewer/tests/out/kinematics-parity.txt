@@ -1,0 +1,6 @@
+Python MuJoCo 3.5.0 vs browser WebAssembly, same convoy.xml, mj_kinematics
+tick 0 (t 0 s): 18 geoms, max |Δ| = 8.88e-16 m
+tick 300 (t 30 s): 18 geoms, max |Δ| = 2.22e-16 m
+tick 600 (t 60 s): 18 geoms, max |Δ| = 2.22e-16 m
+tick 900 (t 90 s): 18 geoms, max |Δ| = 1.11e-16 m
+model compiled from models/convoy.xml; 24 traces shipped; worst difference 8.88e-16 m

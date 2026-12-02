@@ -1,0 +1,25 @@
+{
+  "name": "rover-convoy-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Browser build of the rover convoy MuJoCo model and its learned controller",
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "dev": "npm run prepare:assets && vite --port 8260 --strictPort",
+    "build": "npm run prepare:assets && tsc --noEmit && vite build",
+    "preview": "vite preview --port 8261 --strictPort"
+  },
+  "dependencies": {
+    "@mujoco/mujoco": "4.0.1",
+    "fflate": "^0.8.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/three": "^0.180.0",
+    "esbuild": "^0.25.0",
+    "typescript": "5.9.3",
+    "vite": "7.1.7"
+  }
+}
